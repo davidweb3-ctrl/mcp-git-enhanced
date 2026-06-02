@@ -1,10 +1,10 @@
 {
-  "name": "@bountyclaw/mcp-git-enhanced",
-  "version": "1.0.0",
+  "name": "@davidweb3-ctrl/mcp-git-enhanced",
+  "version": "1.0.2",
   "description": "Enhanced Git MCP Server - Code review, commit analysis, and branch management",
   "homepage": "https://github.com/davidweb3-ctrl/mcp-git-enhanced",
   "author": {
-    "name": "BountyClaw",
+    "name": "davidweb3-ctrl",
     "url": "https://github.com/davidweb3-ctrl"
   },
   "license": "MIT",
@@ -12,7 +12,7 @@
   "tags": ["git", "code-review", "diff", "commit-analysis", "branch-management"],
   "install": {
     "npm": {
-      "package": "@bountyclaw/mcp-git-enhanced"
+      "package": "@davidweb3-ctrl/mcp-git-enhanced"
     }
   },
   "runtime": "node",

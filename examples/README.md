@@ -28,7 +28,7 @@ Add to `~/.claude/settings.json`:
 }
 ```
 
-After npm publication, the server can also be configured through `npx @bountyclaw/mcp-git-enhanced`.
+After npm publication, the server can also be configured through `npx @davidweb3-ctrl/mcp-git-enhanced`.
 
 ### 3. Example Prompts
 

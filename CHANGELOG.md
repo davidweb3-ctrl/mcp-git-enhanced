@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-06-02
+
 ### Added
 - Security policy and supported-version guidance.
 - Open-source roadmap focused on maintainer workflows.
@@ -21,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated the placeholder index test to use Jest consistently.
 - Excluded test files from release builds and added a clean prebuild step.
 - Updated TypeScript ESLint dependencies to resolve audit findings.
+- Publish package metadata under the maintainer npm scope `@davidweb3-ctrl/mcp-git-enhanced`.
+- Align README, examples, launch guide, publish checklist, and registry metadata with the published npm package.
 
 ## [1.0.0] - 2025-04-19
 
@@ -38,4 +42,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MIT License
 - Comprehensive documentation and examples
 
+[1.0.2]: https://github.com/davidweb3-ctrl/mcp-git-enhanced/releases/tag/v1.0.2
 [1.0.0]: https://github.com/davidweb3-ctrl/mcp-git-enhanced/releases/tag/v1.0.0

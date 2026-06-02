@@ -1,6 +1,6 @@
 {
-  "name": "@bountyclaw/mcp-git-enhanced",
-  "version": "1.0.0",
+  "name": "@davidweb3-ctrl/mcp-git-enhanced",
+  "version": "1.0.2",
   "mcpName": "io.github.davidweb3-ctrl/mcp-git-enhanced",
   "description": "Enhanced Git MCP Server - Code review, commit analysis, and branch management",
   "main": "dist/index.js",
@@ -51,7 +51,7 @@
     "release-management",
     "model-context-protocol"
   ],
-  "author": "BountyClaw",
+  "author": "davidweb3-ctrl",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"

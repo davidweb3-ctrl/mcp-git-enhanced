@@ -7,9 +7,9 @@ This guide covers the release path for MCP Git Enhanced.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Source release | Ready | Repository builds and tests locally. |
-| npm package | Manual step | Requires npm account access and 2FA. |
+| npm package | Ready | Published under the maintainer npm scope. |
 | MCP registry metadata | Prepared | `server.json` and `mcp-registry.json` are included. |
-| GitHub release | Needs cleanup | The public release should use a normal tag such as `v1.0.0`. |
+| GitHub release | Ready | The public release should use a normal tag such as `v1.0.2`. |
 
 ## What This Server Does
 
@@ -51,7 +51,7 @@ Expected result:
 Prerequisites:
 
 - npm account access.
-- Permission to publish `@bountyclaw/mcp-git-enhanced`.
+- Permission to publish `@davidweb3-ctrl/mcp-git-enhanced`.
 - 2FA one-time password if the account requires it.
 
 Steps:
@@ -62,7 +62,7 @@ npm ci
 npm run build
 npm test
 npm publish --access public
-npm view @bountyclaw/mcp-git-enhanced
+npm view @davidweb3-ctrl/mcp-git-enhanced
 ```
 
 ## MCP Registry Publish
@@ -91,9 +91,9 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.dav
 Use a normal SemVer tag:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
-gh release create v1.0.0 --title "v1.0.0" --notes-file CHANGELOG.md
+git tag v1.0.2
+git push origin v1.0.2
+gh release create v1.0.2 --title "v1.0.2" --notes-file CHANGELOG.md
 ```
 
 If an older release uses a nonstandard tag, replace it with a standard tag before using the release as public evidence.

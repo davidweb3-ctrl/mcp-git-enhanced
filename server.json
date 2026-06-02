@@ -6,12 +6,12 @@
     "url": "https://github.com/davidweb3-ctrl/mcp-git-enhanced",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.2",
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@bountyclaw/mcp-git-enhanced",
-      "version": "1.0.0",
+      "identifier": "@davidweb3-ctrl/mcp-git-enhanced",
+      "version": "1.0.2",
       "transport": {
         "type": "stdio"
       }

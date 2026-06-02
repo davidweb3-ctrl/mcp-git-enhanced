@@ -16,7 +16,7 @@ Use this checklist before publishing MCP Git Enhanced to npm, the MCP registry, 
 
 - [ ] `package.json` has the correct repository URL.
 - [ ] `package.json` has the correct bugs URL.
-- [ ] `package.json` has the intended package name.
+- [ ] `package.json` has the intended package name: `@davidweb3-ctrl/mcp-git-enhanced`.
 - [ ] `server.json` points to `io.github.davidweb3-ctrl/mcp-git-enhanced`.
 - [ ] `mcp-registry.json` matches the npm package name and version.
 - [ ] README installation instructions match the release state.
@@ -26,7 +26,7 @@ Use this checklist before publishing MCP Git Enhanced to npm, the MCP registry, 
 Prerequisites:
 
 - npm account access.
-- Permission to publish `@bountyclaw/mcp-git-enhanced`.
+- Permission to publish `@davidweb3-ctrl/mcp-git-enhanced`.
 - 2FA one-time password, if required.
 
 Commands:
@@ -37,7 +37,7 @@ npm ci
 npm run build
 npm test
 npm publish --access public
-npm view @bountyclaw/mcp-git-enhanced
+npm view @davidweb3-ctrl/mcp-git-enhanced
 ```
 
 ## MCP Registry Publish
@@ -63,7 +63,7 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.dav
 
 ## GitHub Release
 
-- [ ] Use a SemVer tag, such as `v1.0.0`.
+- [ ] Use a SemVer tag, such as `v1.0.2`.
 - [ ] Release notes summarize user-visible changes.
 - [ ] Release notes include verification status.
 - [ ] Release notes mention dependency/security fixes when relevant.
@@ -72,9 +72,9 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.dav
 Example:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
-gh release create v1.0.0 --title "v1.0.0" --notes-file CHANGELOG.md
+git tag v1.0.2
+git push origin v1.0.2
+gh release create v1.0.2 --title "v1.0.2" --notes-file CHANGELOG.md
 ```
 
 ## Post-Release Maintenance

@@ -180,7 +180,7 @@ const GIT_COMMIT_ANALYZE_TOOL: Tool = {
 const server = new Server(
   {
     name: "mcp-git-enhanced",
-    version: "1.0.0",
+    version: "1.0.2",
   },
   {
     capabilities: {

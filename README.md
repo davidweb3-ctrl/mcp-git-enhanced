@@ -58,10 +58,10 @@ Use the built server from this repository:
 
 ### Future npm Install
 
-The package is prepared for npm publication as `@bountyclaw/mcp-git-enhanced`:
+The package is published as `@davidweb3-ctrl/mcp-git-enhanced`:
 
 ```bash
-npm install -g @bountyclaw/mcp-git-enhanced
+npm install -g @davidweb3-ctrl/mcp-git-enhanced
 ```
 
 After publication, clients can use:
@@ -71,7 +71,7 @@ After publication, clients can use:
   "mcpServers": {
     "git-enhanced": {
       "command": "npx",
-      "args": ["@bountyclaw/mcp-git-enhanced"]
+      "args": ["@davidweb3-ctrl/mcp-git-enhanced"]
     }
   }
 }
