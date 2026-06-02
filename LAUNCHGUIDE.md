@@ -1,111 +1,115 @@
-# MCP Git Enhanced - Launch Guide
+# MCP Git Enhanced Launch Guide
 
-## Server Overview
+This guide covers the release path for MCP Git Enhanced.
 
-**MCP Git Enhanced** is an enhanced Git MCP Server that enables AI agents to perform advanced Git operations including code review, commit analysis, and branch management.
+## Release Status
 
-### Key Features
+| Item | Status | Notes |
+| --- | --- | --- |
+| Source release | Ready | Repository builds and tests locally. |
+| npm package | Manual step | Requires npm account access and 2FA. |
+| MCP registry metadata | Prepared | `server.json` and `mcp-registry.json` are included. |
+| GitHub release | Needs cleanup | The public release should use a normal tag such as `v1.0.0`. |
 
-- 🔍 **Code Review**: Analyze diffs and provide intelligent code review feedback
-- 📝 **Commit Analysis**: Understand commit history and generate summaries
-- 🌿 **Branch Management**: List, compare, and manage Git branches
-- 📊 **Repository Insights**: Get repository statistics and health metrics
-- 🔗 **GitHub Integration**: Seamlessly works with GitHub repositories
+## What This Server Does
 
-### Use Cases
+MCP Git Enhanced exposes read-oriented Git inspection tools for maintainers and AI coding assistants:
 
-- AI-powered code review assistants
-- Automated commit message generators
-- Repository health monitoring tools
-- Branch comparison and merge helpers
+- `git_diff`
+- `git_log`
+- `git_branch`
+- `git_status`
+- `git_commit_analyze`
 
-## Installation
+It does not require a GitHub token. It runs against local repositories through Git.
+
+## Pre-Release Verification
+
+Run:
 
 ```bash
-npm install -g @davidweb3-ctrl/mcp-git-enhanced
+npm ci
+npm run lint
+npm run format:check
+npm test
+npm run build
+npm audit
+npm pack --dry-run
 ```
 
-## Configuration
+Expected result:
 
-### Required Environment Variables
+- Lint passes.
+- Formatting check passes.
+- Jest tests pass.
+- TypeScript build succeeds.
+- `npm audit` reports 0 vulnerabilities.
+- The package contains only release files, not source tests or local caches.
 
-This server requires a **GitHub Personal Access Token** for accessing private repositories and higher API rate limits.
+## npm Publish
 
-| Variable | Required | Description | How to Get |
-|----------|----------|-------------|------------|
-| `GITHUB_TOKEN` | **Yes** | GitHub Personal Access Token | [Create here](https://github.com/settings/tokens) |
+Prerequisites:
 
-### Optional Environment Variables
+- npm account access.
+- Permission to publish `@bountyclaw/mcp-git-enhanced`.
+- 2FA one-time password if the account requires it.
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `GIT_AUTHOR_NAME` | Git config | Default author name for commits |
-| `GIT_AUTHOR_EMAIL` | Git config | Default author email for commits |
+Steps:
 
-## Getting Your GitHub Token
-
-1. Go to https://github.com/settings/tokens
-2. Click "Generate new token (classic)"
-3. Select scopes:
-   - `repo` - Full control of private repositories
-   - `read:org` - Read org and team membership
-   - `read:user` - Read user profile data
-4. Generate and copy the token
-5. Set as environment variable: `export GITHUB_TOKEN=your_token_here`
-
-## Usage with Claude
-
-Add to your Claude configuration:
-
-```json
-{
-  "mcpServers": {
-    "git-enhanced": {
-      "command": "npx",
-      "args": ["@davidweb3-ctrl/mcp-git-enhanced"],
-      "env": {
-        "GITHUB_TOKEN": "your_github_token_here"
-      }
-    }
-  }
-}
+```bash
+npm login
+npm ci
+npm run build
+npm test
+npm publish --access public
+npm view @bountyclaw/mcp-git-enhanced
 ```
 
-## Available Tools
+## MCP Registry Publish
 
-### Repository Tools
-- `git_repo_info` - Get repository information and statistics
-- `git_branch_list` - List all branches in the repository
-- `git_branch_compare` - Compare two branches
+Prerequisites:
 
-### Commit Tools
-- `git_log` - View commit history with filtering
-- `git_commit_analyze` - Analyze commit patterns and generate insights
-- `git_diff` - Show differences between commits or branches
+- npm package has been published.
+- MCP publisher CLI is installed.
+- GitHub authentication is available for the registry account.
 
-### Code Review Tools
-- `git_review_pr` - Perform AI-powered code review on pull requests
-- `git_blame` - Show line-by-line commit information
+Steps:
 
-## Pricing
+```bash
+mcp-publisher login github
+mcp-publisher publish
+```
 
-This server is **open source and free** to use.
+Verify:
 
-For enterprise support or custom features, contact: prodavidweb3@gmail.com
+```bash
+curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.davidweb3-ctrl/mcp-git-enhanced"
+```
 
-## Security
+## GitHub Release
 
-- All Git operations are performed locally
-- GitHub token is never logged or stored
-- HTTPS-only communication with GitHub API
-- No code is uploaded to external servers
+Use a normal SemVer tag:
 
-## Support
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+gh release create v1.0.0 --title "v1.0.0" --notes-file CHANGELOG.md
+```
 
-- GitHub Issues: https://github.com/davidweb3-ctrl/mcp-git-enhanced/issues
-- Email: prodavidweb3@gmail.com
-- Documentation: See README.md in repository
+If an older release uses a nonstandard tag, replace it with a standard tag before using the release as public evidence.
 
-## License
+## Release Notes Checklist
 
-MIT License - Copyright (c) 2025 David Xia
+- Mention new tools or changed tool behavior.
+- Mention security-sensitive changes.
+- Mention dependency security fixes.
+- Link to verification commands.
+- Link to `SECURITY.md` for vulnerability reporting.
+
+## Community Launch Checklist
+
+- Update README install instructions if npm is published.
+- Confirm MCP registry metadata is current.
+- Open roadmap issues for the next maintainer workflows.
+- Mark the GitHub release as latest.
+- Announce with a short maintainer-focused example, such as PR review or release-note drafting.

@@ -1,37 +1,70 @@
-# 🦞 MCP Git Enhanced
+# MCP Git Enhanced
 
-[![Tests](https://img.shields.io/badge/tests-43%20passing-brightgreen)](src/__tests__/)
-[![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)](coverage/)
+[![CI](https://github.com/davidweb3-ctrl/mcp-git-enhanced/actions/workflows/ci.yml/badge.svg)](https://github.com/davidweb3-ctrl/mcp-git-enhanced/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-Git%20maintenance-6f42c1)](https://modelcontextprotocol.io/)
 
-An enhanced Git MCP (Model Context Protocol) server that provides AI assistants with powerful code review, commit analysis, and branch management capabilities.
+MCP Git Enhanced is a Model Context Protocol server that helps AI coding assistants inspect repository state for day-to-day open-source maintenance.
 
-## Features
+It gives maintainers structured Git context for code review, commit analysis, branch comparison, and release preparation without asking the assistant to run broad shell commands.
 
-- 🔍 **Code Diff Analysis** - Compare commits, branches, or working directory changes
-- 📊 **Commit History Analysis** - Deep insights into commit patterns and contributors
-- 🌿 **Branch Management** - List, compare, and cleanup suggestions
-- 📈 **Repository Status** - Comprehensive working directory overview
-- 🔎 **Commit Analysis** - Detailed single commit inspection
+## Why Maintainers Use It
+
+Open-source maintainers spend a lot of time answering the same repository questions before they can review or merge work:
+
+- What changed in this branch?
+- Which commits matter for the release notes?
+- Is this branch behind the base branch?
+- What is staged, unstaged, or untracked?
+- Which merged or stale branches need cleanup?
+
+This server exposes those workflows as focused MCP tools so assistants can help with PR review, issue triage, release management, and repository hygiene.
+
+## Available Tools
+
+| Tool | Purpose |
+| --- | --- |
+| `git_diff` | Analyze working tree, staged, branch, commit, or path-specific diffs. |
+| `git_log` | Review commit history with filters for author, date range, branch, path, and stats. |
+| `git_branch` | List branches, compare a branch to its base, or suggest cleanup candidates. |
+| `git_status` | Summarize staged, unstaged, and untracked repository state. |
+| `git_commit_analyze` | Inspect one commit with metadata, changed files, statistics, and diff output. |
 
 ## Installation
 
-### From npm (when published)
-```bash
-npm install -g @bountyclaw/mcp-git-enhanced
-```
+### From Source
 
-### From source
 ```bash
-git clone https://github.com/bountyclaw/mcp-git-enhanced.git
+git clone https://github.com/davidweb3-ctrl/mcp-git-enhanced.git
 cd mcp-git-enhanced
 npm install
 npm run build
 ```
 
-## Usage with Claude Code
+### Claude Code Configuration
 
-Add to your Claude Code configuration (`~/.claude/settings.json`):
+Use the built server from this repository:
+
+```json
+{
+  "mcpServers": {
+    "git-enhanced": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-git-enhanced/dist/index.js"]
+    }
+  }
+}
+```
+
+### Future npm Install
+
+The package is prepared for npm publication as `@bountyclaw/mcp-git-enhanced`:
+
+```bash
+npm install -g @bountyclaw/mcp-git-enhanced
+```
+
+After publication, clients can use:
 
 ```json
 {
@@ -44,23 +77,34 @@ Add to your Claude Code configuration (`~/.claude/settings.json`):
 }
 ```
 
-Or for local development:
+## Example Workflows
 
-```json
-{
-  "mcpServers": {
-    "git-enhanced": {
-      "command": "node",
-      "args": ["/path/to/mcp-git-enhanced/dist/index.js"]
-    }
-  }
-}
+### PR Review
+
+```text
+Use git_diff to compare this branch with master and summarize the risky files.
+Use git_log to list commits since the last release.
+Use git_commit_analyze on the largest commit before I review it.
 ```
 
-## Available Tools
+### Issue Triage
 
-### git_diff
-Analyze code changes between commits, branches, or working directory.
+```text
+Use git_log to find recent commits touching src/tools.ts.
+Use git_status to check whether the local reproduction has uncommitted changes.
+```
+
+### Release Management
+
+```text
+Use git_branch compare against master to prepare release notes.
+Use git_log with --stat style output to identify user-visible changes.
+Use git_branch suggest_cleanup after the release branch is merged.
+```
+
+## Tool Examples
+
+### `git_diff`
 
 ```json
 {
@@ -72,32 +116,38 @@ Analyze code changes between commits, branches, or working directory.
 }
 ```
 
-### git_log
-Analyze commit history with filtering and statistics.
+### `git_log`
 
 ```json
 {
   "repoPath": "/absolute/path/to/repo",
   "maxCount": 20,
-  "author": "John Doe",
+  "author": "Maintainer Name",
   "since": "1 week ago",
   "stat": true
 }
 ```
 
-### git_branch
-Manage and analyze git branches.
+### `git_branch`
 
 ```json
 {
   "repoPath": "/absolute/path/to/repo",
-  "action": "list|compare|suggest_cleanup",
+  "action": "list",
   "includeRemote": true
 }
 ```
 
-### git_status
-Get comprehensive repository status.
+```json
+{
+  "repoPath": "/absolute/path/to/repo",
+  "action": "compare",
+  "branchName": "feature/pr-review-summary",
+  "baseBranch": "master"
+}
+```
+
+### `git_status`
 
 ```json
 {
@@ -106,8 +156,7 @@ Get comprehensive repository status.
 }
 ```
 
-### git_commit_analyze
-Analyze a specific commit in detail.
+### `git_commit_analyze`
 
 ```json
 {
@@ -116,104 +165,40 @@ Analyze a specific commit in detail.
 }
 ```
 
-## Example Use Cases
+## Security Model
 
-### Code Review
-```
-"Show me the diff between main and the feature branch"
-"What files changed in the last 5 commits?"
-"Analyze the impact of commit abc123"
-```
+MCP Git Enhanced is designed as a read-oriented repository inspection server.
 
-### Repository Health
-```
-"List all branches that can be safely deleted"
-"Show me commits from the last week"
-"Who are the top contributors to this project?"
-```
+- It runs fixed `git` subcommands through `spawnSync` without shell interpolation.
+- It does not expose destructive branch deletion, reset, checkout, rebase, push, or force-push tools.
+- It validates that `repoPath` points to a Git repository before executing tool handlers.
+- It is intended for local repositories controlled by the user or maintainer.
 
-### Working Directory
-```
-"What's the current status of my repo?"
-"Show me the staged changes"
-"What files have uncommitted changes?"
-```
+See [SECURITY.md](SECURITY.md) for reporting and supported-version details.
 
 ## Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Build
 npm run build
-
-# Watch mode
-npm run dev
-
-# Test locally
-node dist/index.js
-```
-
-## Testing
-
-This project uses Jest for testing with comprehensive coverage for all Git tool handlers.
-
-```bash
-# Run all tests
 npm test
-
-# Run tests with coverage report
-npm run test:coverage
-
-# Run tests in watch mode
-npm run test:watch
-```
-
-### Coverage Report
-
-| File      | Statements | Branches | Functions | Lines  |
-|-----------|------------|----------|-----------|--------|
-| tools.ts  | 98%+       | 95%+     | 100%      | 98%+   |
-
-### Test Structure
-
-- `src/__tests__/tools.test.ts` - Unit tests for all 5 Git tool handlers
-  - `git_diff` - 7 test cases
-  - `git_log` - 13 test cases
-  - `git_branch` - 10 test cases (list, compare, suggest_cleanup)
-  - `git_status` - 5 test cases
-  - `git_commit_analyze` - 4 test cases
-
-## Code Quality
-
-```bash
-# Run ESLint
 npm run lint
-
-# Fix ESLint issues
-npm run lint:fix
-
-# Format with Prettier
-npm run format
-
-# Check formatting
 npm run format:check
 ```
+
+## Project Files
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): development setup and contribution process.
+- [SECURITY.md](SECURITY.md): vulnerability reporting and trust boundaries.
+- [ROADMAP.md](ROADMAP.md): planned maintainer workflows and release direction.
+- [CHANGELOG.md](CHANGELOG.md): release notes.
+- [docs/CODEX_FOR_OSS.md](docs/CODEX_FOR_OSS.md): Codex for Open Source maintenance plan.
 
 ## Requirements
 
 - Node.js >= 18.0.0
-- Git installed and available in PATH
+- Git installed and available in `PATH`
 
 ## License
 
 MIT
-
-## Contributing
-
-Contributions welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
-
----
-
-Built with 🦞 by BountyClaw
