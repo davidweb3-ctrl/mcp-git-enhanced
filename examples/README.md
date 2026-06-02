@@ -4,7 +4,16 @@ This directory contains usage examples for the MCP Git Enhanced server.
 
 ## Claude Code Integration
 
-### 1. Configure Claude Code
+### 1. Build From Source
+
+```bash
+git clone https://github.com/davidweb3-ctrl/mcp-git-enhanced.git
+cd mcp-git-enhanced
+npm install
+npm run build
+```
+
+### 2. Configure Claude Code
 
 Add to `~/.claude/settings.json`:
 
@@ -12,14 +21,16 @@ Add to `~/.claude/settings.json`:
 {
   "mcpServers": {
     "git-enhanced": {
-      "command": "npx",
-      "args": ["@bountyclaw/mcp-git-enhanced"]
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-git-enhanced/dist/index.js"]
     }
   }
 }
 ```
 
-### 2. Example Prompts
+After npm publication, the server can also be configured through `npx @bountyclaw/mcp-git-enhanced`.
+
+### 3. Example Prompts
 
 Once configured, you can ask Claude:
 
@@ -57,7 +68,7 @@ You can also call the tools directly via JSON-RPC:
 
 ```bash
 # List available tools
-echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | npx @bountyclaw/mcp-git-enhanced
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node dist/index.js
 
 # Get git status
 echo '{
@@ -70,7 +81,7 @@ echo '{
       "repoPath": "/path/to/repo"
     }
   }
-}' | npx @bountyclaw/mcp-git-enhanced
+}' | node dist/index.js
 ```
 
 ## Integration with Other MCP Clients

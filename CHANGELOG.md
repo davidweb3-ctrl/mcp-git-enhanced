@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Security policy and supported-version guidance.
+- Open-source roadmap focused on maintainer workflows.
+- Codex for Open Source maintenance plan.
+- GitHub issue templates, pull request template, and CODEOWNERS.
+- Package metadata for repository, issues, homepage, and publish files.
+- English launch and publish checklists aligned with the current tools.
+
+### Changed
+- Repositioned README around open-source maintenance workflows.
+- Expanded CI to run lint, formatting checks, tests, build, and MCP smoke test.
+- Updated the placeholder index test to use Jest consistently.
+- Excluded test files from release builds and added a clean prebuild step.
+- Updated TypeScript ESLint dependencies to resolve audit findings.
+
 ## [1.0.0] - 2025-04-19
 
 ### Added

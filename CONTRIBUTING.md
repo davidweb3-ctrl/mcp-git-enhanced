@@ -1,6 +1,6 @@
 # Contributing to MCP Git Enhanced
 
-Thank you for your interest in contributing! 🦞
+Thank you for your interest in contributing.
 
 ## Development Setup
 
